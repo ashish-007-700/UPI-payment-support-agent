@@ -1,0 +1,19 @@
+### Test Case 2 - Create (No Refund)
+POST http://127.0.0.1:5000/create-transaction
+Content-Type: application/json
+
+{
+  "sender_upi": "user2@upi",
+  "receiver_upi": "merchant2@upi",
+  "amount": 500,
+  "status": "DEBITED"
+}
+
+### Test Case 2 - Raise Dispute
+POST http://127.0.0.1:5000/raise-dispute
+Content-Type: application/json
+
+{
+  "transaction_id": "TXN1908F7",
+  "reason": "Money debited but merchant claims success"
+}
